@@ -4,15 +4,15 @@
 Medicatie tabel om alle medicaties één keer te hoeven noteren. Dit is om de data te normaliseren.
 
 **`Patient`**
-Patienten ook in hun eigen tabel om elke patient één keer te noteren en normaliseren. Als je patient en medicatie met dosering in de patienten tabel zet zil je meerdere keren dezelfde patient met andere medicatie dosering en periode moeten noteren. Dit is inefficient
+Patienten ook in hun eigen tabel om elke patient één keer te noteren en normaliseren. Als je patient en medicatie met dosering in de patienten tabel zet zul je meerdere keren dezelfde patient met andere medicatie + dosering en periode moeten noteren. Dit is inefficient.
 
 **`Arts`**
-Bevat een `ManyToManyField` naar `Patient` (via `patienten`). Want en Arts kan meerdere patienten hebben en een Patient kan meerdere Artsen hebben. Dit produceert een tabel in de database genaamd arts_patient die de twee linkt. Als 
+Bevat een `ManyToManyField` naar `Patient` (via `patienten`). Want en Arts kan meerdere patienten hebben en een Patient kan meerdere Artsen hebben. Dit produceert een tabel in de database genaamd arts_patient die de twee linkt. 
 
 **`Werkdag`**
 Een aparte tabel met één rij per werkdag per arts (maandag t/m zondag als integer 0–6).
 - Een arts kan werken op verschillende dagen van de week
-- je direct op werkdagen kunt filteren met `values_list`, voornaamste reden voor deze oplossing
+- je direct op werkdagen kunt filteren met `values_list`, 
 - Arts kan niet 2x op dezelfde dag werken door `UniqueConstraint`
 
 **`Recept`**
@@ -56,10 +56,12 @@ Beperkingen die de data-integriteit raken (uniekheid) zitten op databaseniveau. 
 
 ### Tests
 
-De tests zijn verdeeld in vier klassen, elk gericht op één aspect:
+De tests voor constraints zijn verdeeld in vier klassen, elk gericht op één aspect:
 
 - **`ReceptOverlapTests`** — dekt alle rangevallen: gedeeltelijke overlap, volledige insluiting, open-ended recepten, en controleert dat andere patiënten/medicaties geen conflict geven.
 - **`WerkdagUniqueTests`** — verifieert de DB-constraint op databaseniveau via `IntegrityError`.
 - **`AfspraakWerkdagTests`** — controleert afwijzing op niet-werkdagen en acceptatie op werkdagen.
 - **`AfspraakUniekeDagTests`** — controleert dat een tweede afspraak op dezelfde dag geweigerd wordt, maar twee verschillende artsen wél mogen.
 - **`SignaalAfspraakTests`** — test het volledige signaalgedrag: automatische aanmaak, correcte datum (≥ 4 weken), koppeling aan recept/patient, geen dubbele afspraak bij update, overslaan bij volle dag.
+
+database relaties zijn ook getest.
